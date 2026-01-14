@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CarouselViewSampleApp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="*,Auto"
+        RowSpacing="30">
+
+        <CarouselView
+            x:Name="MyCarouselView"
+            IndicatorView="{x:Reference MyIndicatorView}"
+            IsScrollAnimated="{Binding IsScrollAnimatedEnabled}"
+            IsSwipeEnabled="False"
+            Loop="False"
+            Position="{Binding ItemPosition}">
+
+            <CarouselView.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>CarouselView Item 1</x:String>
+                    <x:String>CarouselView Item 2</x:String>
+                    <x:String>CarouselView Item 3</x:String>
+                    <x:String>CarouselView Item 4</x:String>
+                </x:Array>
+            </CarouselView.ItemsSource>
+
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{StaticResource Primary}">
+                        <Grid HorizontalOptions="Center" WidthRequest="{Binding Source={x:Reference MyCarouselView}, Path=WidthRequest}">
+                            <Label
+                                HorizontalOptions="Center"
+                                Text="{Binding .}"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="20">
+
+            <IndicatorView x:Name="MyIndicatorView" />
+
+            <HorizontalStackLayout Spacing="12">
+                <Label Text="Scroll animation" VerticalOptions="Center" />
+                <Switch IsToggled="{Binding IsScrollAnimatedEnabled}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Button Clicked="OnNextCarouselItemClicked" Text="Next Carousel Item" />
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
