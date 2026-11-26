@@ -20,9 +20,10 @@ In practice, it looks like `Position` is set successfully, but then the binding 
 
 ## Environment
 
-- .NET: .NET 10
+- .NET: .NET 11
 - UI framework: .NET MAUI
 - Platform: Windows
+- Minimum supported versions: Android 7.0 (API 24), iOS 15.0, Mac Catalyst 17.0 (macOS 14), Windows 10 version 1809
 
 ## Repro steps
 
